@@ -12,6 +12,8 @@ class Vector{
 		Vector operator-();
 		Vector operator*(int m);
 		Vector operator*(Vector& v);
+		Vector operator+=(Vector& v);
+		Vector operator-=(Vector& v);
 		friend ostream& operator<<(ostream& os, Vector v);
 		friend istream& operator>>(istream& is, Vector& v);
 };
@@ -37,6 +39,18 @@ Vector Vector::operator*(int m){
 
 Vector Vector::operator*(Vector& v){
 	return Vector(x*v.x, y*v.y);
+}
+
+Vector Vector::operator+=(Vector& v){
+	x+=v.x;
+	y+=v.y;
+	return *this;
+}
+
+Vector Vector::operator-=(Vector& v){
+	x-=v.x;
+	y-=v.y;
+	return *this;
 }
 
 ostream& operator<<(ostream& os, Vector v){
@@ -66,7 +80,10 @@ int main(){
 	v3=v1*v2;
 	cout<<"Pruducto de v1 y v2: "<<v3<<endl;
 	cin>>v1>>v2;
-	cout<<endl;
-	cout<<v1<<", "<<v2;
+	cout<<v1<<", "<<v2<<endl;
+	v1+=v2;
+	cout<<"Suma con asignacion: "<<v1<<endl;
+	v1-=v2;
+	cout<<"Resta con asignacion: "<<v1<<endl;
 	return 0;
 }
